@@ -6,6 +6,8 @@ FastAPI template that follows good practices
 # To activate pre-commit hooks
 1- Make files executable via
 chmod +x .githooks/pre-push
+chmod +x .githooks/commit-msg
+...
 
 
 2- Tell this repository to use .githooks
