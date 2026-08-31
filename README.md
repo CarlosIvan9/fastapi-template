@@ -4,18 +4,13 @@ FastAPI template that follows good practices
 
 
 # To activate pre-commit hooks
-1- Make files executable via
-chmod +x .githooks/pre-push
-chmod +x .githooks/commit-msg
-...
 
+You have to run the setup-git-hooks.sh script. 
 
-2- Tell this repository to use .githooks
+For that, make it executable by running:
 
-From the repository root:
+chmod +x scripts/setup-git-hooks.sh
 
-git config core.hooksPath .githooks
+And run it with
 
-3- Commit the hook
-
-Now .githooks/pre-push is a normal repository file
+./scripts/setup-git-hooks.sh
