@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+#This hook checks whether dependency/configuration files changed between the previous and new commit.
+
+set -e
+
+previous_commit="$1"
+new_commit="$2"
+
+dependency_files=(
+    "pyproject.toml"
+    "uv.lock"
+)
+
+changed=false
+
+for file in "${dependency_files[@]}"; do
+    if git diff --quiet "$previous_commit" "$new_commit" -- "$file"; then
+        continue
+    fi
+
+    changed=true
+    break
+done
+
+if [[ "$changed" == true ]]; then
+    echo ""
+    echo "WARNING ⚠: Dependency files changed."
+    echo "  Run 'uv sync' if your environment may be out of date."
+    echo ""
+fi
