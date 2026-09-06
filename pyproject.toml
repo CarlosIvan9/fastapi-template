@@ -14,7 +14,30 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "detect-secrets>=1.5.0",
     "pyright>=1.1.411",
     "pytest>=9.1.1",
     "ruff>=0.16.5",
+]
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle (missing whitespaces)
+    "F",    # Pyflakes (imported but unused, undefined variables)
+    "I",    # isort (imports order)
+    "B",    # flake8-bugbear (better alternatives to your code)
+    "UP",   # pyupgrade (encourages modern python syntax)
+    "SIM",  # flake8-simplify (Finds code that can be simplified without changing its behavior.)
+    "T20",  # flake8-print (detects prints so that you replace it for logging)
+    "D",    # pydocstyle (enforce docstrings for functions, methods, and classes.)
+    # The rules apply only to public objects (the ones not starting with "_") and not private ones (the ones starting with "_")
+    #If you only want specific D rules
+    #"D100",  # Module docstring
+    #"D101",  # Class docstring
+    #"D102",  # Method docstring
+    #"D103",  # Function docstring
+
+
+]   
+ignore = [
+    "E501",  # line-too-long; formatter handles this
 ]

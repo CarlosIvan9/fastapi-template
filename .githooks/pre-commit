@@ -16,4 +16,7 @@ uv run ruff format --check .
 echo "→ Pyright"
 uv run pyright
 
+echo "→ Detect secrets"
+uv run detect-secrets-hook --baseline .secrets.baseline
+
 echo "✓ Pre-commit checks passed)"

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -e
+
+dependency_files=(
+    "pyproject.toml"
+    "uv.lock"
+)
+
+changed=false
+
+for file in "${dependency_files[@]}"; do
+    if git diff-tree --no-commit-id --name-only -r HEAD | grep -q "^${file}$"; then
+        changed=true
+        break
+    fi
+done
+
+if [[ "$changed" == true ]]; then
+    echo ""
+    echo "WARNING ⚠: Dependency files changed after merge."
+    echo "  Run 'uv sync' if your environment may be out of date."
+    echo ""
+fi
