@@ -40,4 +40,6 @@ select = [
 ]   
 ignore = [
     "E501",  # line-too-long; formatter handles this
+    "D203",
+    "D213",
 ]

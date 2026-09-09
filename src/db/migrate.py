@@ -1,6 +1,7 @@
-
+"""Logic to update database with the latest alembic version."""
 
 import logging
+
 import alembic.config
 from alembic import command
 
@@ -9,14 +10,14 @@ from alembic import command
 
 # needed if your application uses async postgresql, since alembic only works with synchronous postgresql
 def map_async_url_to_sync(url: str) -> str:
-    """
-    Maps an async database URL to a sync database URL.
+    """Map an async database URL to a sync database URL.
 
     Args:
         url (str): The async database URL.
 
     Returns:
         str: The corresponding sync database URL.
+
     """
     if url.startswith("postgresql+asyncpg://"):
         return url.replace("postgresql+asyncpg://", "postgresql://")
@@ -28,11 +29,11 @@ def map_async_url_to_sync(url: str) -> str:
 
 # function to run alembic migrations
 def run_alembic_migrations(url: str):
-    """
-    Runs Alembic migrations to update the database schema.
+    """Run Alembic migrations to update the database schema.
 
     Args:
         url (str): The database URL.
+
     """
     # Map async URL to sync URL if necessary
     sync_url = map_async_url_to_sync(url)

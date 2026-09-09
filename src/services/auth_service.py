@@ -1,17 +1,14 @@
+"""Contains the logic for the authentication endpoints."""
 
 
+# Authentication
 
-
-
-
-# Authentication 
-
-## atributes: 
+## atributes:
 ### db session
 ### jwt information
 ### smtp information
 
-## methods: 
+## methods:
 ### generate authentication code to be sent to the user
 ### send code to user via email
 ### store code in database with expiration time

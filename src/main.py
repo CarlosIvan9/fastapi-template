@@ -1,4 +1,4 @@
-
+"""Declaration of the fastapi app and its configuration."""
 
 # Imports related to fastapi
 
@@ -10,17 +10,13 @@
 # Import routers
 
 
-
 # Configure logging
-
-
 
 
 # Declare fastapi app
 
 
 # Add routers and middleware
-
 
 
 # Declare actions to perform if app is started (actions inside try-except blocks)
