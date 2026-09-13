@@ -20,7 +20,7 @@ uv run alembic check
 echo "→ Pytest"
 uv run pytest
 
-# You could also add here pyright, but since we already have it in pre-commit, we left it out.
-# We will include it in ci though
+echo "→ Pyright"
+uv run pyright
 
 echo "✓ Pre-push checks passed"
