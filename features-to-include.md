@@ -5,18 +5,24 @@
 * Authentication via OTP
 * Postgresql database to store logins, users, sessions
 * Terminate sessions
-* Alembic to version control the database
+
+## Databases
+* Alembic to version control the database (uncomment alembic in the pre-push git hook)
 * Definition of tables via SQLModel
 
 
-## TOBEFILLED
-* Ruff (linting)
-* Other hooks?
+## Hooks
+* Ruff (linting) (DONE)
+* Pyright (DONE)
+* Preventing from pushing to main (DONE)
+* Format of commit messages (DONE)
+* Warning if configuration files (eg. pyproject.toml) change (so you do uv sync) (DONE)
 
 ## CI/CD
 * Github workflows
     * Running of tests
     * Test you can build the app in a container and test its health
+    * Include many of the hooks as part of the CI
 
 
 ## TOBEFILLED

@@ -14,3 +14,6 @@ chmod +x scripts/setup-git-hooks.sh
 And run it with
 
 ./scripts/setup-git-hooks.sh
+
+# For authenthication
+Update sender email in the env variables of ethereal. Since this is simulated, the fake email will also be the one receiving the code.
