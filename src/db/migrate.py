@@ -3,6 +3,7 @@
 import logging
 
 import alembic.config
+
 from alembic import command
 
 # Code to update postgresql database with latest alemic version (which was already calculated with the sqlmodel classes)

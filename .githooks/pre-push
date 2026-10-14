@@ -4,7 +4,7 @@
 branch=$(git symbolic-ref --short HEAD 2>/dev/null)
 
 if [ "$branch" = "main" ]; then
-    echo "ERROR: Direct pushes to main are disabled."
+    printf '\033[1;31mERROR: Direct pushes to main are disabled.\033[0m\n'
     echo "Create a branch and push that instead :)"
     exit 1
 fi

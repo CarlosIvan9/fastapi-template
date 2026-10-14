@@ -5,6 +5,7 @@ Python's import path, so imports from the top-level `src` package can fail.
 """
 
 import asyncio
+import logging
 import os
 
 from dotenv import load_dotenv
@@ -14,16 +15,21 @@ from sqlalchemy import select
 from src.db.engine import get_async_session_factory
 from src.db.models import User
 
+logger = logging.getLogger(__name__)
+
 load_dotenv()
 
 password_hash = PasswordHash.recommended()
 
 
 async def seed_database() -> None:
+    """Create the initial superuser if it does not already exist."""
     async_session_factory = get_async_session_factory()
     async with async_session_factory() as session:
         statement = select(User).where(User.email == "carlosivanmn9@gmail.com")
-        result = await session.execute(statement) #This gave an error in debug mode, but not when running it with uv
+        result = await session.execute(
+            statement
+        )  # This gave an error in debug mode, but not when running it with uv
 
         if result.scalar_one_or_none() is None:
             carlos_password = os.getenv("CARLOS_PASSWORD")
@@ -44,4 +50,4 @@ async def seed_database() -> None:
 
 if __name__ == "__main__":
     asyncio.run(seed_database())
-    print("Database seeded successfully.")
+    logger.info("Database seeded successfully.")
