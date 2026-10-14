@@ -23,7 +23,7 @@ async def seed_database() -> None:
     async_session_factory = get_async_session_factory()
     async with async_session_factory() as session:
         statement = select(User).where(User.email == "carlosivanmn9@gmail.com")
-        result = await session.execute(statement)
+        result = await session.execute(statement) #This gave an error in debug mode, but not when running it with uv
 
         if result.scalar_one_or_none() is None:
             carlos_password = os.getenv("CARLOS_PASSWORD")

@@ -9,6 +9,7 @@ Create a database connection → create database sessions → provide a session 
 
 import os
 
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -22,12 +23,16 @@ def get_async_engine():
 
     """
     # Get the database URL from environment variables
-    database_url = os.getenv("DATABASE_URL")
+    database_url = os.getenv("DB_URL")
     if not database_url:
-        raise ValueError("DATABASE_URL environment variable is not set.")
+        raise ValueError("DB_URL environment variable is not set.")
+
+    url = make_url(database_url)
+    if url.drivername == "postgresql":
+        url = url.set(drivername="postgresql+asyncpg")
 
     # Create and return the async engine
-    return create_async_engine(database_url, echo=True)
+    return create_async_engine(url, echo=True)
 
 
 # Function to create an async session factory
