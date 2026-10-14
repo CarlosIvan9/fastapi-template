@@ -8,6 +8,7 @@ from sqlmodel import SQLModel
 from alembic import context
 
 # Import your models so SQLModel registers their tables.
+from src.db import models  # noqa: F401 # models is a file
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
