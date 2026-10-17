@@ -1,28 +1,16 @@
-"""Declaration of the fastapi app and its configuration."""
+"""Create the FastAPI application and register its HTTP routers.
 
-# Imports related to fastapi
+Local environment values are loaded from ``.env`` when present; deployed
+environments can provide the same settings directly through environment vars.
+Database schema changes are managed by Alembic rather than app startup.
+"""
 
-# Imports related to authentication
+from dotenv import load_dotenv
+from fastapi import FastAPI
 
-# Imports related to db
+from src.api.authentication_routes import router as authentication_router
 
+load_dotenv()
 
-# Import routers
-
-
-# Configure logging
-
-
-# Declare fastapi app
-
-
-# Add routers and middleware
-
-
-# Declare actions to perform if app is started (actions inside try-except blocks)
-## regarding db: synchronize tables with sqlmodel classes, application of alembic last version
-## regarding auth: update tokens to expired if needed
-## run other logic (eg: start queue processor, etc.)
-
-# Declare actions to perform if app is shut down
-## eg: stop process gracefully
+app = FastAPI(title="FastAPI Template")
+app.include_router(authentication_router)

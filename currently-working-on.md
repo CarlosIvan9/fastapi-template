@@ -1,6 +1,6 @@
 
 
-# 30 Sep
+# 30-14 Oct Sep
 Databases
 * Install pgadmin 4 (DONE)
 * Have everything so that db works well 
@@ -13,7 +13,15 @@ Databases
 Best practices
 * Configure agent to always attain to the rules I set of format (like e.g. always provide a description to every function but also to every script) (DONE with instructions in .github folder)
 
-Authentication API
-* create authentication routes
+# 15 Oct-...
+Authentication API (WIP)
+* create authentication routes (copilot created this. check that all created code makes sense and test it. see the chat session "fastapi email authentication setup")
 * create authentication emails and routes needed)
 * Ethereal
+
+
+
+
+
+
+
